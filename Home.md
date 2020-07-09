@@ -32,7 +32,6 @@ Now we are going to install the Mali binary driver: https://linux-sunxi.org/Mali
 The Mali kernel driver is already installed in Armbian, so only the following steps are necessary:
 ### Install UMP
 ````
-cd ~
 git clone https://github.com/linux-sunxi/libump.git
 cd libump
 apt-get install libtool
@@ -43,7 +42,6 @@ make install
 ````
 ### Install the Mali binary driver
 ````
-cd ~
 git clone --recursive https://github.com/linux-sunxi/sunxi-mali.git
 cd sunxi-mali
 make config
@@ -61,7 +59,6 @@ make install
 To install RetroPie, first make sure you are logged in with your regular user account, not as root:
 ````
 su - username
-cd ~
 ````
 If you install RetroPie as root, it will later cause problems with read and write permissions, for example, controller configurations can't be saved and the ROM folders can't be read.
 
