@@ -121,6 +121,11 @@ Now, try running emulationstation with the following command:
 emulationstation
 ````
 
+Emulationstation will refuse to run as root, so you might have to switch to your regular user account first:
+````
+su - username
+````
+
 If you see the emulationstation controller setup screen, the installation was successful. You can now run
 ````
 sudo ./retropie_setup.sh
