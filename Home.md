@@ -112,6 +112,8 @@ Then change the line
 to
 ````%sudo   ALL=(ALL:ALL) NOPASSWD:ALL````
 
+Then press CTRL+X and type "y" to save and exit.
+
 ### Test emulationstation
 Now, try running emulationstation with the following command:
 
