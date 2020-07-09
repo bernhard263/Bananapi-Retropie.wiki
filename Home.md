@@ -80,7 +80,7 @@ patch RetroPie-Setup/scriptmodules/helpers.sh < Bananapi-Retropie/retropie-patch
 Install some missing dependencies (emulationstation needs these to compile in the next step):
 
 ````
-sudo apt-get install -y libsdl2-dev libboost-system-dev libboost-filesystem-dev libboost-date-time-dev libboost-locale-dev libfreeimage-dev libfreetype6-dev libeigen3-dev libcurl4-openssl-dev libasound2-dev libgl1-mesa-dev build-essential cmake git
+sudo apt-get install -y libboost-system-dev libboost-filesystem-dev libboost-date-time-dev libboost-locale-dev
 ````
 
 Finally, we are ready to install RetroPie.
@@ -121,21 +121,27 @@ Now, try running emulationstation with the following command:
 emulationstation
 ````
 
-Emulationstation will refuse to run as root. If you get an error message, remember to switch to your regular user account first:
+If you get an error message that emulationstation can't be run as root, remember to switch to your regular user account first:
 ````
 su - username
 ````
+If you see the emulationstation controller setup screen, the installation was successful.
 
-If you see the emulationstation controller setup screen, the installation was successful. You can now run
+You can now run
 ````
 sudo ./retropie_setup.sh
 ````
 again to download and install some emulator packages ("Manage Packages > Main").
 
+### Fix audio driver high CPU load
+Finally, I suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example).
+
+To change it, run emulationstation, select "Retropie" from the menu, then select "Retroarch" to open the Retroarch settings. From here, choose "Settings > Drivers > Audio > alsa" and change it to "alsathread". After that, it's important to save your configuration by going back to the Retroarch main menu, then "Configuration File > Save settings", then exit Retroarch. You can always check your CPU usage using the "top" command by opening an SSH session while emulationstation is running.
+
 ## Additional configuration
 
 ### Samba ROM share
-I suggest installing the Retropie samba shares to upload some ROMs to your Banana Pi: From the setup menu choose "Configuration", then "Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
+Here is how to enable the Samba shares to upload ROMs to your Banana Pi: From the setup menu choose "Configuration", then "Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
 
 ### Error about missing systems
 If, when trying to run emulationstation, you get an error about missing systems (es_systems.cfg file), despite having at least one emulator and ROM installed, you can try to delete the emulationstation "es_systems.cfg" file from your home folder:
@@ -143,8 +149,3 @@ If, when trying to run emulationstation, you get an error about missing systems 
 rm ~/.emulationstation/es_systems.cfg
 ````
 This makes Emulationstation use the automatically updated RetroPie systems file instead. If you don't do this, you have to manually add all installed emulators to your "es_systems.cfg" file before you can run any games.
-
-### Fix audio driver high CPU load
-I also suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example).
-
-To change it, run emulationstation, select "Retropie" from the menu, then select "Retroarch" to open the Retroarch settings. From here, choose "Settings > Drivers > Audio > alsa" and change it to "alsathread". After that, it's important to save your configuration by going back to the Retroarch main menu, then "Configuration File > Save settings", then exit Retroarch. You can always check your CPU usage using the "top" command by opening an SSH session while emulationstation is running.
