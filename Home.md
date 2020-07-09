@@ -48,7 +48,7 @@ make config
 ````
 At this point, make sure it says
 ``MALI_EGL_TYPE ?= framebuffer``
-In the config output. If it says "x11" instead of "framebuffer", edit the config.mk file with a text editor and change it.
+in the config output. If it says "x11" instead of "framebuffer", edit the config.mk file with a text editor and change it.
 
 Then install the Mali driver binaries:
 ````
@@ -88,7 +88,7 @@ sudo ./retropie_setup.sh
 ````
 
 The popup message about the Ubuntu version not being supported can be ignored. In the installer, you can choose "Basic Install" to install all of the packages, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following:
-Choose "Manage Packages->Core" and install just the four core packages, then exit the RetroPie setup and follow the next steps.
+Choose "Manage Packages->Core" and choose to install all core packages. When it's done, exit the RetroPie setup and follow the next steps.
 
 ### Solve Mali GL driver conflict
 After you have successfully installed the packages, there is one last thing that needs to be done: Some preinstalled libraries conflict with the Mali binary driver and prevent it from being run. Retropie will not be able to start at present. To solve this, we simply hide these libraries to prevent them from being loaded:
@@ -141,7 +141,7 @@ To change it, run emulationstation, select "Retropie" from the menu, then select
 ## Additional configuration
 
 ### Samba ROM share
-Here is how to enable the Samba shares to upload ROMs to your Banana Pi: From the setup menu choose "Configuration", then "Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
+Here is how to enable the Samba shares to upload ROMs to your Banana Pi: Run the Retropie setup again, and from the menu choose "Configuration", then "Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
 
 ### Error about missing systems
 If, when trying to run emulationstation, you get an error about missing systems (es_systems.cfg file), despite having at least one emulator and ROM installed, you can try to delete the emulationstation "es_systems.cfg" file from your home folder:
