@@ -2,11 +2,7 @@
 Go to the Armbian Bananapi archive: https://dl.armbian.com/_old/bananapi/archive/
 
 Download and flash the following image to an SD card: [Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z](https://dl.armbian.com/_old/bananapi/archive/Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z)
-
-If you are interested why we are using such an old image, here is the explanation. 
-
-If you install a newer
-3.4.113-sunxi kernel. 
+ 
 ## Disable Desktop
 Retropie cannot be run from a desktop system, only from the command line. Type
 `armbian-config`
@@ -90,5 +86,16 @@ This makes Emulationstation use the automatically updated RetroPie systems file 
 
 When that is done, I suggest installing the Retropie samba shares to upload some ROMs to your Banana Pi: From the setup menu choose "Configuration", then "Install Samba shares".
 
-I also suggest switching the audio driver from "alsa" to "alsa_threaded" in the Retroarch options:
-Run emulationstation, select "Retropie" from the menu, then select "Retroarch" to open the retroarch settings. The "alsa" driver causes higher CPU load, sometimes up to 30% on my Banana Pi. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example). The "alsa_threaded" driver solves this problem. You can always check your CPU usage using the "top" command by opening an SSH session while emulationstation is running.
+I suggest enabling no-password sudo mode for your user account. If you don't enable it, you will have to enter your password every time you open the Retroarch settings menu. If you have no keyboard attached, you can do it over SSH but it's still annoying. Here's how to do it:
+
+``
+sudo visudo
+``
+Then change the line
+``%sudo   ALL=(ALL:ALL) ALL``
+to
+``%sudo   ALL=(ALL:ALL) NOPASSWD:ALL``
+
+I also suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example).
+
+To change it, run emulationstation, select "Retropie" from the menu, then select "Retroarch" to open the Retroarch settings. From here, choose "Settings->Drivers->Audio->alsathread" to change it. After that, it's important to save your configuration by going back to the Retroarch main menu, then "Configuration File->Save settings", then exit Retroarch. You can always check your CPU usage using the "top" command by opening an SSH session while emulationstation is running.
