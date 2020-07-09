@@ -9,6 +9,8 @@ To flash it, unzip the archive and write the .img file to an SD card, you could 
 
 Backup link of the image, just in case it is deleted from the Armbian archive: https://drive.google.com/drive/folders/1cABSB3XWRT2sWBDMQp1nFw05XDM1nvG2?usp=sharing
 
+Do not update the kernel after you installed the image! The old 3.4.113 kernel is the only kernel that works with the Mali graphics drivers from these instructions. Updating the kernel will break the graphics driver components.
+
 ## Disable Desktop
 Retropie cannot be run from a desktop system, only from the command line. Type
 
