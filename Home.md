@@ -90,7 +90,7 @@ cd RetroPie-Setup
 sudo ./retropie_setup.sh
 ````
 
-In the installer, you can choose "Basic Install" to install all of the packages, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following:
+The popup message about the Ubuntu version not being supported can be ignored. In the installer, you can choose "Basic Install" to install all of the packages, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following:
 Choose "Manage Packages->Core" and install just the four core packages, then exit the RetroPie setup and follow the next steps.
 
 ### Solve Mali OpenGLES driver conflict
