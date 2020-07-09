@@ -121,7 +121,7 @@ Now, try running emulationstation with the following command:
 emulationstation
 ````
 
-Emulationstation will refuse to run as root, so you might have to switch to your regular user account first:
+Emulationstation will refuse to run as root. If you get an error message, remember to switch to your regular user account first:
 ````
 su - username
 ````
