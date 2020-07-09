@@ -5,7 +5,7 @@ Go to the Armbian Bananapi archive: https://dl.armbian.com/_old/bananapi/archive
 
 Download and flash the following image to an SD card: [Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z](https://dl.armbian.com/_old/bananapi/archive/Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z)
 
-To flash it, unzip the archive and write the .img file to an SD card, you could use the Etcher tool for that: https://www.balena.io/etcher/
+To flash it, unzip the archive and write the .img file to an SD card, you can use the Etcher tool for that: https://www.balena.io/etcher/
 
 Backup link of the image, just in case it is deleted from the Armbian archive: https://drive.google.com/drive/folders/1cABSB3XWRT2sWBDMQp1nFw05XDM1nvG2?usp=sharing
 
@@ -29,7 +29,7 @@ su -
 
 Now we are going to install the Mali binary driver: https://linux-sunxi.org/Mali_binary_driver
 
-The Mali kernel driver is already installed in Armbian, so only the following steps are necessary:
+The Mali linux kernel driver is already preinstalled in Armbian, but we still need the Mali GL driver. The following steps are necessary:
 ### Install UMP
 ````
 git clone https://github.com/linux-sunxi/libump.git
@@ -90,19 +90,19 @@ sudo ./retropie_setup.sh
 The popup message about the Ubuntu version not being supported can be ignored. In the installer, you can choose "Basic Install" to install all of the packages, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following:
 Choose "Manage Packages->Core" and install just the four core packages, then exit the RetroPie setup and follow the next steps.
 
-### Solve Mali OpenGLES driver conflict
-After you have successfully installed the packages, there is one last thing that needs to be done: Some preinstalled libraries conflict with the Mali binary driver and prevent it from being run. No OpenGLES applications will be able to start at present. To solve this, we simply hide these libraries to prevent them from being loaded:
+### Solve Mali GL driver conflict
+After you have successfully installed the packages, there is one last thing that needs to be done: Some preinstalled libraries conflict with the Mali binary driver and prevent it from being run. Retropie will not be able to start at present. To solve this, we simply hide these libraries to prevent them from being loaded:
 
 ````
 sudo mv /usr/lib/arm-linux-gnueabihf/mesa-egl/ /usr/lib/arm-linux-gnueabihf/.mesa-egl/
 sudo mv /usr/lib/arm-linux-gnueabihf/mali-egl/ /usr/lib/arm-linux-gnueabihf/.mali-egl/
-sudo apt-mark hold libgles2-mesa-dev libegl1-mesa-dev libgles2-mesa
+sudo apt-mark hold libgles2-mesa-dev libegl1-mesa-dev libgles2-mesa libegl1-mesa
 ````
 
-The "apt-mark hold" command will prevent the conflicting packages from being reinstalled.
+The "apt-mark hold" command will prevent the conflicting packages from being reinstalled. Do not actually remove them because a lot of software has dependencies on these packages. We just hide their content to make it seem as if they're still there.
 
 ### Prevent Retroarch password prompt
-I suggest enabling no-password sudo mode for your user account. Without it, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. The password prompt can even be invisible in some configurations, making it look as if the system has stopped with a black screen. If you have no keyboard attached, you can do it over SSH, but it's still annoying. Here's how to enable no-password mode:
+I suggest enabling no-password sudo mode for your user account. If you don't, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. The password prompt can even be invisible in some configurations, making it look as if the system has stopped with a black screen. If you have no keyboard attached, you can do it over SSH, but it's still annoying. Here's how to enable no-password mode:
 
 ````
 sudo visudo
@@ -148,4 +148,4 @@ If, when trying to run emulationstation, you get an error about missing systems 
 ````
 rm ~/.emulationstation/es_systems.cfg
 ````
-This makes Emulationstation use the automatically updated RetroPie systems file instead. If you don't do this, you have to manually add all installed emulators to your "es_systems.cfg" file before you can run any games.
+This makes Emulationstation use the automatically updated RetroPie systems file instead. If you don't do this, you have to manually add all installed emulators to your "es_systems.cfg" file before you can run any games. If it still doesn't work after deleting the file, the most probable cause is that you have installed RetroPie as root user. Uninstall all RetroPie files and install it again as regular user.
