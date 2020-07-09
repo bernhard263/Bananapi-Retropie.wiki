@@ -5,11 +5,22 @@ Download and flash the following image to an SD card: [Armbian_5.90_Bananapi_Ubu
  
 ## Disable Desktop
 Retropie cannot be run from a desktop system, only from the command line. Type
-`armbian-config`
+
+````
+sudo armbian-config
+````
+
 Select System->Desktop and disable the Desktop.
 
 ## Setup the Mali drivers
-Instructions on how to install the Mali drivers are available at https://linux-sunxi.org/Mali_binary_driver
+First, make sure you are root:
+
+````
+su -
+````
+
+Now we are going to install the Mali binary driver: https://linux-sunxi.org/Mali_binary_driver
+
 The Mali kernel driver is already installed in Armbian, so only the following steps are necessary:
 ### Install UMP
 ````
@@ -69,11 +80,11 @@ cd RetroPie-Setup
 sudo ./retropie_setup.sh
 ````
 
-In the installer, you can choose "Basic install" to install all of the packages, however, this will take several hours on the Banana Pi to complete because all the emulators are compiled, too. To quickly check if everything's working, I recommend doing the following:
-Choose "Manage Packages" and install just the four core packages.
+In the installer, you can choose "Basic Install" to install all of the packages, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following:
+Choose "Manage Packages->Core" and install just the four core packages.
 
 ### Solve Mali OpenGLES driver conflict
-After you have successfully installed the packages, there is one last thing that needs to be done: Some preinstalled libraries conflict with the Mali binary driver and prevent it from being run. No OpenGLES applications will be able to start. To solve it, we simply hide these libraries to prevent them from being loaded:
+After you have successfully installed the packages, there is one last thing that needs to be done: Some preinstalled libraries conflict with the Mali binary driver and prevent it from being run. No OpenGLES applications will be able to start at present. To solve this, we simply hide these libraries to prevent them from being loaded:
 
 ````
 sudo mv /usr/lib/arm-linux-gnueabihf/mesa-egl/ /usr/lib/arm-linux-gnueabihf/.mesa-egl/
