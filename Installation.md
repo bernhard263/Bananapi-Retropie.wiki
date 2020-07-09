@@ -57,19 +57,31 @@ patch RetroPie-Setup/scriptmodules/helpers.sh < Bananapi-Retropie/retropie-patch
 ````
 
 Install some missing dependencies (emulationstation needs these to compile in the next step):
-``
+
+````
 sudo apt-get install -y libsdl2-dev libboost-system-dev libboost-filesystem-dev libboost-date-time-dev libboost-locale-dev libfreeimage-dev libfreetype6-dev libeigen3-dev libcurl4-openssl-dev libasound2-dev libgl1-mesa-dev build-essential cmake git
-``
+````
 
 Finally, we are ready to install RetroPie.
 
-``
+````
 cd RetroPie-Setup
 sudo ./retropie_setup.sh
-``
+````
 
 In the installer, you can choose "Basic install" to install all of the packages, however, this will take several hours on the Banana Pi to complete because all the emulators are compiled, too. To quickly check if everything's working, I recommend doing the following:
-Choose "Manage Packages" and install just the four core packages. After it has successfully completed, try running emulationstation with the following command:
+Choose "Manage Packages" and install just the four core packages.
+
+### Solve Mali OpenGLES driver conflict
+After you have successfully installed the packages, there is one last thing that needs to be done: Some preinstalled libraries conflict with the Mali binary driver and prevent it from being run. No OpenGLES applications will be able to start. To solve it, we simply hide these libraries to prevent them from being loaded:
+
+````
+sudo mv /usr/lib/arm-linux-gnueabihf/mesa-egl/ /usr/lib/arm-linux-gnueabihf/.mesa-egl/
+sudo mv /usr/lib/arm-linux-gnueabihf/mali-egl/ /usr/lib/arm-linux-gnueabihf/.mali-egl/
+````
+
+### Test emulationstation
+Now, try running emulationstation with the following command:
 
 ``
 emulationstation
@@ -77,25 +89,29 @@ emulationstation
 
 If you see the emulationstation controller setup screen, the installation was successful. You can now run retropie_setup.sh again to download and install some emulator packages (Manage Packages > main).
 
-After installing the emulator packages, I suggest to delete the emulationstation "es_systems.cfg" file from your home folder:
+## Additional configuration
+
+### Samba ROM share
+I suggest installing the Retropie samba shares to upload some ROMs to your Banana Pi: From the setup menu choose "Configuration", then "Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
+
+### Error about missing systems
+If, when trying to run emulationstation, you get an error about missing systems (es_systems.cfg file), despite having at least one emulator and ROM installed, you can try to delete the emulationstation "es_systems.cfg" file from your home folder:
 ````
 cd ~/.emulationstation
 rm es_systems.cfg
 ````
 This makes Emulationstation use the automatically updated RetroPie systems file instead. If you don't do this, you have to manually add all installed emulators to your "es_systems.cfg" file before you can run any games.
 
-When that is done, I suggest installing the Retropie samba shares to upload some ROMs to your Banana Pi: From the setup menu choose "Configuration", then "Install Samba shares".
+### Prevent Retroarch password prompt
+I suggest enabling no-password sudo mode for your user account. If you don't enable it, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. If you have no keyboard attached, you can do it over SSH but it's still annoying. Here's how to do it:
 
-I suggest enabling no-password sudo mode for your user account. If you don't enable it, you will have to enter your password every time you open the Retroarch settings menu. If you have no keyboard attached, you can do it over SSH but it's still annoying. Here's how to do it:
-
-``
+````
 sudo visudo
-``
+````
 Then change the line
-``%sudo   ALL=(ALL:ALL) ALL``
+````%sudo   ALL=(ALL:ALL) ALL````
 to
-``%sudo   ALL=(ALL:ALL) NOPASSWD:ALL``
+````%sudo   ALL=(ALL:ALL) NOPASSWD:ALL````
 
-I also suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example).
-
-To change it, run emulationstation, select "Retropie" from the menu, then select "Retroarch" to open the Retroarch settings. From here, choose "Settings->Drivers->Audio->alsathread" to change it. After that, it's important to save your configuration by going back to the Retroarch main menu, then "Configuration File->Save settings", then exit Retroarch. You can always check your CPU usage using the "top" command by opening an SSH session while emulationstation is running.
+### Fix audio driver high CPU load
+I also suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example). To change it, run emulationstation, select "Retropie" from the menu, then select "Retroarch" to open the Retroarch settings. From here, choose "Settings->Drivers->Audio->alsa" and change it to "alsathread". After that, it's important to save your configuration by going back to the Retroarch main menu, then "Configuration File->Save settings", then exit Retroarch. You can always check your CPU usage using the "top" command by opening an SSH session while emulationstation is running.
