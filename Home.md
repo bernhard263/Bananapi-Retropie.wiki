@@ -129,7 +129,7 @@ If you see the emulationstation controller setup screen, the installation was su
 ````
 sudo ./retropie_setup.sh
 ````
-again to download and install some emulator packages ("Manage Packages > Main"). I would suggest not to install all emulator packages at once, because this takes a very long time (about 6 hours). Instead, install just one or two emulators for now to confirm that everything is working.
+again to download and install some emulator packages ("Manage Packages > Main"). I would suggest not to install all emulator packages at once, because this takes a very long time (about 6 hours). Instead, install just one or two emulators for now to confirm that everything is working. When it's done, exit the installer and install some ROMs - either upload them over a network share (see the Samba ROM share section below), or directly copy them to your RetroPie roms folder located at ``~/RetroPie/roms/``. Then run emulationstation again and if everything went well, you can start playing!
 
 ### Fix audio driver high CPU load
 Finally, I suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example).
