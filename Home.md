@@ -102,7 +102,7 @@ sudo mv /usr/lib/arm-linux-gnueabihf/mali-egl/ /usr/lib/arm-linux-gnueabihf/.mal
 ````
 
 ### Prevent Retroarch password prompt
-I suggest enabling no-password sudo mode for your user account. Without it, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. The password prompt can even be invisible in some configurations, making it look as if the system has stopped with a black screen. If you have no keyboard attached, you can do it over SSH, but it's still annoying. Here's how to do enable no-password mode:
+I suggest enabling no-password sudo mode for your user account. Without it, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. The password prompt can even be invisible in some configurations, making it look as if the system has stopped with a black screen. If you have no keyboard attached, you can do it over SSH, but it's still annoying. Here's how to enable no-password mode:
 
 ````
 sudo visudo
