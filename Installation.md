@@ -3,6 +3,10 @@ Go to the Armbian Bananapi archive: https://dl.armbian.com/_old/bananapi/archive
 
 Download and flash the following image to an SD card: [Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z](https://dl.armbian.com/_old/bananapi/archive/Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z)
 
+If you are interested why we are using such an old image, here is the explanation. 
+
+If you install a newer
+3.4.113-sunxi kernel. 
 ## Disable Desktop
 Retropie cannot be run from a desktop system, only from the command line. Type
 `armbian-config`
@@ -37,14 +41,54 @@ Then install the Mali driver binaries:
 ``make install``
 
 ## Install RetroPie
-The official RetroPie installer is available here: https://github.com/RetroPie/RetroPie-Setup
-Here is how to install it on the Banana Pi:
-
+To install RetroPie, first make sure you are logged in with your regular user account, not as root:
 ````
+su - username
 cd ~
+````
+If you install RetroPie as root, it will later cause problems with read and write permissions, for example, controller configurations can't be saved and the ROM folders can't be read.
+
+First, we need to download the official RetroPie installer:
+````
 git clone --depth=1 https://github.com/RetroPie/RetroPie-Setup.git
 ````
 
 Before we start the installer, it needs to be patched because it will not run properly on this Armbian system.
 ````
-git clone 
+git clone --depth 1 https://github.com/bernhard263/Bananapi-Retropie.git
+patch RetroPie-Setup/scriptmodules/system.sh < Bananapi-Retropie/retropie-patches/system.sh.patch
+patch RetroPie-Setup/scriptmodules/helpers.sh < Bananapi-Retropie/retropie-patches/helpers.sh.patch
+````
+
+Install some missing dependencies (emulationstation needs these to compile in the next step):
+``
+sudo apt-get install -y libsdl2-dev libboost-system-dev libboost-filesystem-dev libboost-date-time-dev libboost-locale-dev libfreeimage-dev libfreetype6-dev libeigen3-dev libcurl4-openssl-dev libasound2-dev libgl1-mesa-dev build-essential cmake git
+``
+
+Finally, we are ready to install RetroPie.
+
+``
+cd RetroPie-Setup
+sudo ./retropie_setup.sh
+``
+
+In the installer, you can choose "Basic install" to install all of the packages, however, this will take several hours on the Banana Pi to complete because all the emulators are compiled, too. To quickly check if everything's working, I recommend doing the following:
+Choose "Manage Packages" and install just the four core packages. After it has successfully completed, try running emulationstation with the following command:
+
+``
+emulationstation
+``
+
+If you see the emulationstation controller setup screen, the installation was successful. You can now run retropie_setup.sh again to download and install some emulator packages (Manage Packages > main).
+
+After installing the emulator packages, I suggest to delete the emulationstation "es_systems.cfg" file from your home folder:
+````
+cd ~/.emulationstation
+rm es_systems.cfg
+````
+This makes Emulationstation use the automatically updated RetroPie systems file instead. If you don't do this, you have to manually add all installed emulators to your "es_systems.cfg" file before you can run any games.
+
+When that is done, I suggest installing the Retropie samba shares to upload some ROMs to your Banana Pi: From the setup menu choose "Configuration", then "Install Samba shares".
+
+I also suggest switching the audio driver from "alsa" to "alsa_threaded" in the Retroarch options:
+Run emulationstation, select "Retropie" from the menu, then select "Retroarch" to open the retroarch settings. The "alsa" driver causes higher CPU load, sometimes up to 30% on my Banana Pi. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example). The "alsa_threaded" driver solves this problem. You can always check your CPU usage using the "top" command by opening an SSH session while emulationstation is running.
