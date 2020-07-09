@@ -87,8 +87,8 @@ cd RetroPie-Setup
 sudo ./retropie_setup.sh
 ````
 
-The popup message about the Ubuntu version not being supported can be ignored. In the installer, you can choose "Basic Install" to install all of the packages, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following:
-Choose "Manage Packages->Core" and choose to install all core packages. When it's done, exit the RetroPie setup and follow the next steps.
+The popup message about the Ubuntu version not being supported can be ignored. In the installer, you could choose "Basic Install" to install the base system and all emulators, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following instead:
+Choose "Manage Packages->Core" and choose to install all core packages. This should "only" take about 1-2 hours. When it's done, exit the RetroPie setup and follow the next steps.
 
 ### Solve Mali GL driver conflict
 After you have successfully installed the packages, there is one last thing that needs to be done: Some preinstalled libraries conflict with the Mali binary driver and prevent it from being run. Retropie will not be able to start at present. To solve this, we simply hide these libraries to prevent them from being loaded:
@@ -99,7 +99,7 @@ sudo mv /usr/lib/arm-linux-gnueabihf/mali-egl/ /usr/lib/arm-linux-gnueabihf/.mal
 sudo apt-mark hold libgles2-mesa-dev libegl1-mesa-dev libgles2-mesa libegl1-mesa
 ````
 
-The "apt-mark hold" command will prevent the conflicting packages from being reinstalled. Do not actually remove them because a lot of software has dependencies on these packages. We just hide their content to make it seem as if they're still there.
+The "apt-mark hold" command will prevent the conflicting packages from being updated or reinstalled. Do not actually remove them because a lot of software depends on these packages. We just hide their content to make it seem as if they're still there.
 
 ### Prevent Retroarch password prompt
 I suggest enabling no-password sudo mode for your user account. If you don't, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. The password prompt can even be invisible in some configurations, making it look as if the system has stopped with a black screen. If you have no keyboard attached, you can do it over SSH, but it's still annoying. Here's how to enable no-password mode:
@@ -125,13 +125,11 @@ If you get an error message that emulationstation can't be run as root, remember
 ````
 su - username
 ````
-If you see the emulationstation controller setup screen, the installation was successful.
-
-You can now run
+If you see the emulationstation controller setup screen, the installation was successful. There isn't much else to do here, because we have not yet installed any emulators and games. You can now exit and run
 ````
 sudo ./retropie_setup.sh
 ````
-again to download and install some emulator packages ("Manage Packages > Main").
+again to download and install some emulator packages ("Manage Packages > Main"). I would suggest not to install all emulator packages at once, because this takes a very long time (about 6 hours). Instead, install just one or two emulators for now to confirm that everything is working.
 
 ### Fix audio driver high CPU load
 Finally, I suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example).
