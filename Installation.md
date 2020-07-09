@@ -3,6 +3,8 @@ Go to the Armbian Bananapi archive: https://dl.armbian.com/_old/bananapi/archive
 
 Download and flash the following image to an SD card: [Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z](https://dl.armbian.com/_old/bananapi/archive/Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z)
 
+To flash it, unzip the archive and write the .img file to an SD card, you could use the Etcher tool for that: https://www.balena.io/etcher/
+
 Backup link of the image, just in case it is deleted from the Armbian archive: https://drive.google.com/drive/folders/1cABSB3XWRT2sWBDMQp1nFw05XDM1nvG2?usp=sharing
 
 ## Disable Desktop
