@@ -101,6 +101,17 @@ sudo mv /usr/lib/arm-linux-gnueabihf/mesa-egl/ /usr/lib/arm-linux-gnueabihf/.mes
 sudo mv /usr/lib/arm-linux-gnueabihf/mali-egl/ /usr/lib/arm-linux-gnueabihf/.mali-egl/
 ````
 
+### Prevent Retroarch password prompt
+I suggest enabling no-password sudo mode for your user account. Without it, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. The password prompt can even be invisible in some configurations, making it look as if the system has stopped with a black screen. If you have no keyboard attached, you can do it over SSH, but it's still annoying. Here's how to do enable no-password mode:
+
+````
+sudo visudo
+````
+Then change the line
+````%sudo   ALL=(ALL:ALL) ALL````
+to
+````%sudo   ALL=(ALL:ALL) NOPASSWD:ALL````
+
 ### Test emulationstation
 Now, try running emulationstation with the following command:
 
@@ -125,17 +136,6 @@ If, when trying to run emulationstation, you get an error about missing systems 
 rm ~/.emulationstation/es_systems.cfg
 ````
 This makes Emulationstation use the automatically updated RetroPie systems file instead. If you don't do this, you have to manually add all installed emulators to your "es_systems.cfg" file before you can run any games.
-
-### Prevent Retroarch password prompt
-I suggest enabling no-password sudo mode for your user account. If you don't enable it, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. If you have no keyboard attached, you can do it over SSH but it's still annoying. Here's how to do it:
-
-````
-sudo visudo
-````
-Then change the line
-````%sudo   ALL=(ALL:ALL) ALL````
-to
-````%sudo   ALL=(ALL:ALL) NOPASSWD:ALL````
 
 ### Fix audio driver high CPU load
 I also suggest switching the audio driver from "alsa" to "alsathread" in the Retroarch options. The "alsa" driver causes high CPU usage, sometimes up to 30% on my Banana Pi. It is caused by the pulseaudio process and might be a bug. This makes it impossible to run some of the more demanding emulators at full speed (Snes9x for example).
