@@ -147,3 +147,10 @@ If, when trying to run emulationstation, you get an error about missing systems 
 rm ~/.emulationstation/es_systems.cfg
 ````
 This makes Emulationstation use the automatically updated RetroPie systems file instead. If you don't do this, you have to manually add all installed emulators to your "es_systems.cfg" file before you can run any games. If it still doesn't work after deleting the file, the most probable cause is that you have installed RetroPie as root user. Uninstall all RetroPie files and install it again as regular user.
+
+### Flickering screen issue
+If your screen is flickering and tearing in emulationstation and the games, it could be caused by a conflict in the UMP libraries. First, uninstall all UMP libraries from your system:
+````
+sudo find /usr/lib/ -name "libUMP*" -delete
+````
+Then reinstall the correct library by repeating the UMP section of the Mali driver install instructions above.
