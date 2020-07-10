@@ -99,7 +99,7 @@ sudo mv /usr/include/GLES2/gl2ext.h /usr/include/GLES2/gl2ext.h.old
 
 Next, we need to install the libgles2-mesa-dev package. RetroPie depends on this package, but installing it will overwrite the header files, so we need to install it first before we manually update the GLES headers.
 ````
-sudo apt-get install libgles2-mesa-dev
+sudo apt-get -y install libgles2-mesa-dev
 sudo apt-mark hold libgles2-mesa-dev
 ````
 Now install the updated GLES headers that we downloaded from the repository:
@@ -122,7 +122,6 @@ git clone --depth=1 https://github.com/RetroPie/RetroPie-Setup.git
 
 Before we start the installer, it needs to be patched because it will not run properly on this Armbian system.
 ````
-git clone --depth 1 https://github.com/bernhard263/Bananapi-Retropie.git
 patch RetroPie-Setup/scriptmodules/system.sh < Bananapi-Retropie/retropie-patches/system.sh.patch
 patch RetroPie-Setup/scriptmodules/helpers.sh < Bananapi-Retropie/retropie-patches/helpers.sh.patch
 ````
