@@ -3,11 +3,13 @@
 ## Download and flash Armbian
 Go to the Armbian Bananapi archive: https://dl.armbian.com/_old/bananapi/archive/
 
-Download and flash the following image to an SD card: [Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z](https://dl.armbian.com/_old/bananapi/archive/Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z)
+Download the following image file: [Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z](https://dl.armbian.com/_old/bananapi/archive/Armbian_5.90_Bananapi_Ubuntu_xenial_default_3.4.113_desktop.7z)
 
-To flash it, unzip the archive and write the .img file to an SD card, you can use the Etcher tool for that: https://www.balena.io/etcher/
+Here's a [backup](https://drive.google.com/drive/folders/1cABSB3XWRT2sWBDMQp1nFw05XDM1nvG2?usp=sharing) of the image, just in case it is deleted from the Armbian archive.
 
-Backup link of the image, just in case it is deleted from the Armbian archive: https://drive.google.com/drive/folders/1cABSB3XWRT2sWBDMQp1nFw05XDM1nvG2?usp=sharing
+To install it, unzip the archive and write the .img file to an SD card. You can use the Etcher tool for that: https://www.balena.io/etcher/
+
+
 
 Do not update the kernel after you installed the image! The old 3.4.113 kernel is the only kernel that works with the Mali graphics drivers from these instructions. Updating the kernel will break the graphics driver components.
 
@@ -15,10 +17,18 @@ Do not update the kernel after you installed the image! The old 3.4.113 kernel i
 Retropie cannot be run from a desktop system, only from the command line. Type
 
 ````
-sudo armbian-config
+armbian-config
 ````
 
 Then select "System > Desktop" and disable the Desktop.
+
+### Analog TV output
+If you need analog TV output, this is a good time to enable it. Go to "Fexedit" from the System menu and change the values in the [disp_init] section:
+````
+screen0_output_type = 2
+screen0_output_mode = 11 for PAL, 14 for NTSC
+````
+Press TAB to jump from the text area to the save button. More information about display configuration is available at http://linux-sunxi.org/Fex_Guide#disp_init_configuration
 
 ## Setup the Mali drivers
 First, make sure you are root:
@@ -29,13 +39,14 @@ su -
 
 Now we are going to install the Mali binary driver: https://linux-sunxi.org/Mali_binary_driver
 
-The Mali linux kernel driver is already preinstalled in Armbian, but we still need the Mali GL driver. The following steps are necessary:
+The Mali linux kernel driver is already preinstalled in Armbian, but we still need the Mali binary GL driver. The following steps are necessary:
 ### Install UMP
 ````
 apt-get install libtool
 
 git clone https://github.com/linux-sunxi/libump.git
 cd libump
+
 autoreconf -i
 ./configure --prefix=/usr
 make
@@ -51,7 +62,7 @@ At this point, make sure it says
 ``MALI_EGL_TYPE ?= framebuffer``
 in the config output. If it says "x11" instead of "framebuffer", edit the config.mk file with a text editor and change it.
 
-Then install the Mali driver binaries:
+Then proceed to install the Mali driver binaries:
 ````
 make install
 ````
