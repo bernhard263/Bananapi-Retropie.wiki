@@ -134,7 +134,9 @@ sudo apt-mark hold libgles2-mesa-dev libegl1-mesa-dev libgles2-mesa libegl1-mesa
 The "apt-mark hold" command will prevent the conflicting packages from being updated or reinstalled. Do not actually remove them because a lot of software depends on these packages. We just hide their content to make it seem as if they're still there.
 
 ### Prevent Retroarch password prompt
-I suggest enabling no-password sudo mode for your user account. Whenever you need to configure Retroarch settings, it will ask for your user password. The problem is that this password prompt is invisible when you are using a framebuffer driver, because the RetroPie interface is drawn over the linux console. This makes it look as if the system froze, when in fact it's just asking for your password in the background. You can see this password prompt if you connect to your Pi over SSH, but otherwise, you have to connect a keyboard, blindly type your password and press enter. To solve this problem, here's how to enable no-password mode:
+Whenever you need to configure Retroarch settings, it will ask for your user password. The problem is that this password prompt is invisible when you are using a framebuffer driver, because the RetroPie interface is drawn over the linux console. This makes it look as if the system froze, when in fact it's just asking for your password in the background. You can see this password prompt if you connect to your Pi over SSH, but otherwise, you have to connect a keyboard, blindly type your password and press enter.
+
+To solve this problem, you need to enable no-password sudo mode for your user account:
 
 ````
 sudo visudo
