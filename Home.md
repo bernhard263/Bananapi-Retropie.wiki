@@ -28,6 +28,12 @@ screen0_output_mode = 11 for PAL, 14 for NTSC
 ````
 Press TAB to jump from the text area to the save button. More information about display configuration is available at http://linux-sunxi.org/Fex_Guide#disp_init_configuration
 
+### Reboot
+Now reboot to finish the initial Armbian configuration:
+````
+reboot
+````
+
 ## Setup the Mali drivers
 First, make sure you are root:
 
@@ -110,7 +116,10 @@ cd RetroPie-Setup
 sudo ./retropie_setup.sh
 ````
 
-The popup message about the Ubuntu version not being supported can be ignored. In the installer, you could choose "Basic Install" to install the base system and all emulators, however, this will take 6-8 hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following instead:
+The popup message about the Ubuntu version not being supported can be ignored.
+
+In the installer, you could choose "Basic Install" to install the base system and all emulators, however, this will take 6-8 hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following instead:
+
 Choose "Manage Packages->Core" and choose to install all core packages. This should "only" take about 1-2 hours. When it's done, exit the RetroPie setup and follow the next steps.
 
 ### Solve Mali GL driver conflict
