@@ -9,8 +9,6 @@ Here's a [backup](https://drive.google.com/drive/folders/1cABSB3XWRT2sWBDMQp1nFw
 
 To install it, unzip the archive and write the .img file to an SD card. You can use the Etcher tool for that: https://www.balena.io/etcher/
 
-
-
 Do not update the kernel after you installed the image! The old 3.4.113 kernel is the only kernel that works with the Mali graphics drivers from these instructions. Updating the kernel will break the graphics driver components.
 
 ## Disable Desktop
@@ -42,7 +40,7 @@ Now we are going to install the Mali binary driver: https://linux-sunxi.org/Mali
 The Mali linux kernel driver is already preinstalled in Armbian, but we still need the Mali binary GL driver. The following steps are necessary:
 ### Install UMP
 ````
-apt-get install libtool
+apt-get -y install libtool
 
 git clone https://github.com/linux-sunxi/libump.git
 cd libump
@@ -76,7 +74,7 @@ mv /usr/include/GLES/glext.h /usr/include/GLES/glext.h.old
 mv /usr/include/GLES2/gl2.h /usr/include/GLES2/gl2.h.old
 mv /usr/include/GLES2/gl2ext.h /usr/include/GLES2/gl2ext.h.old
 
-apt-get --reinstall libgles2-mesa-dev
+apt-get -y install libgles2-mesa-dev
 ````
 The last command will restore the working GLES2 headers. The GLES1 headers are not needed for RetroPie, but in the unlikely event that you need them later, they could be downloaded here: https://www.khronos.org/registry/OpenGL/index_es.php#headers
 
