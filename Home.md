@@ -100,6 +100,7 @@ sudo mv /usr/include/GLES2/gl2ext.h /usr/include/GLES2/gl2ext.h.old
 Next, we need to install the libgles2-mesa-dev package. RetroPie depends on this package, but installing it will overwrite the header files, so we need to install it first before we manually update the GLES headers.
 ````
 sudo apt-get install libgles2-mesa-dev
+sudo apt-mark hold libgles2-mesa-dev
 ````
 Now install the updated GLES headers that we downloaded from the repository:
 ````
