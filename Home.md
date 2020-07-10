@@ -21,7 +21,7 @@ armbian-config
 Then select "System > Desktop" and disable the Desktop.
 
 ### Analog TV output
-If you need analog TV output, this is a good time to enable it. Go to "Fexedit" from the System menu and change the values in the [disp_init] section:
+If you have an old CRT TV and need analog output, this is a good time to enable it. Go to "Fexedit" from the System menu and change the values in the [disp_init] section:
 ````
 screen0_output_type = 2
 screen0_output_mode = 11 for PAL, 14 for NTSC
