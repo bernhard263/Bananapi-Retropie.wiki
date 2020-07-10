@@ -96,8 +96,7 @@ sudo mv /usr/include/GLES/glext.h /usr/include/GLES/glext.h.old
 sudo mv /usr/include/GLES2/gl2.h /usr/include/GLES2/gl2.h.old
 sudo mv /usr/include/GLES2/gl2ext.h /usr/include/GLES2/gl2ext.h.old
 ````
-
-Next, we need to install the libgles2-mesa-dev package. RetroPie depends on this package, but installing it will overwrite the header files, so we need to install it first before we manually update the GLES headers.
+Next, we need to install the libgles2-mesa-dev package. RetroPie needs this package, but installing it will overwrite the GLES2 header files that we're going to install next. This will not be an issue in most cases, but could, in theory, cause problems if these GLES2 headers are a different revision from the GLES1 headers that we manually install. The solution is to install the package now, prevent it from being updated and then manually overwrite the headers with our version.
 ````
 sudo apt-get -y install libgles2-mesa-dev
 sudo apt-mark hold libgles2-mesa-dev
