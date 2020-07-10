@@ -31,12 +31,8 @@ screen0_output_mode = 11 for PAL, 14 for NTSC
 ````
 Press TAB to jump from the text area to the save button. More information about display configuration is available at http://linux-sunxi.org/Fex_Guide#disp_init_configuration
 
-````
-reboot
-````
-
 ## Setup the Mali drivers
-Exit the armbian-config tool. Next, we need to install the Mali binary driver: https://linux-sunxi.org/Mali_binary_driver
+Next, we need to install the Mali binary driver: https://linux-sunxi.org/Mali_binary_driver
 
 The Mali linux kernel driver is already preinstalled in Armbian, but we still need the Mali binary GL driver. The following steps are necessary:
 ### Install UMP
@@ -93,11 +89,9 @@ Next, we need to install the libgles2-mesa-dev package. RetroPie needs this pack
 ````
 sudo apt-get -y install libgles2-mesa-dev
 sudo apt-mark hold libgles2-mesa-dev
-````
-Now install the updated GLES headers that we downloaded from the repository:
-````
 sudo cp -r ~/Bananapi-Retropie/gles-headers/* /usr/include/
 ````
+
 For reference, the header files are also available here: https://www.khronos.org/registry/OpenGL/index_es.php#headers
 
 ## Install RetroPie
