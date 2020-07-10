@@ -31,20 +31,12 @@ screen0_output_mode = 11 for PAL, 14 for NTSC
 ````
 Press TAB to jump from the text area to the save button. More information about display configuration is available at http://linux-sunxi.org/Fex_Guide#disp_init_configuration
 
-### Reboot
-Now exit the armbian-config tool and reboot to finish the configuration:
 ````
 reboot
 ````
 
 ## Setup the Mali drivers
-First, make sure you are root:
-
-````
-su -
-````
-
-Now we are going to install the Mali binary driver: https://linux-sunxi.org/Mali_binary_driver
+Exit the armbian-config tool. Next, we need to install the Mali binary driver: https://linux-sunxi.org/Mali_binary_driver
 
 The Mali linux kernel driver is already preinstalled in Armbian, but we still need the Mali binary GL driver. The following steps are necessary:
 ### Install UMP
