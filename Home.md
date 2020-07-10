@@ -12,7 +12,7 @@ To install it, unzip the archive and write the .img file to an SD card. You can 
 Do not update the kernel after you installed the image! The old 3.4.113 kernel is the only kernel that works with the Mali graphics drivers from these instructions. Updating the kernel will break the graphics driver components.
 
 ## Disable Desktop
-Retropie cannot be run from a desktop system, only from the command line. Type
+RetroPie cannot be run from a desktop system, only from the command line. Type
 
 ````
 armbian-config
@@ -29,7 +29,7 @@ screen0_output_mode = 11 for PAL, 14 for NTSC
 Press TAB to jump from the text area to the save button. More information about display configuration is available at http://linux-sunxi.org/Fex_Guide#disp_init_configuration
 
 ### Reboot
-Now reboot to finish the initial Armbian configuration:
+Now exit the armbian-config tool and reboot to finish the configuration:
 ````
 reboot
 ````
@@ -134,7 +134,7 @@ sudo apt-mark hold libgles2-mesa-dev libegl1-mesa-dev libgles2-mesa libegl1-mesa
 The "apt-mark hold" command will prevent the conflicting packages from being updated or reinstalled. Do not actually remove them because a lot of software depends on these packages. We just hide their content to make it seem as if they're still there.
 
 ### Prevent Retroarch password prompt
-I suggest enabling no-password sudo mode for your user account. If you don't, you will have trouble configuring Retroarch, because you will have to enter your password every time you open the Retroarch settings menu. The password prompt can even be invisible in some configurations, making it look as if the system has stopped with a black screen. If you have no keyboard attached, you can do it over SSH, but it's still annoying. Here's how to enable no-password mode:
+I suggest enabling no-password sudo mode for your user account. Whenever you need to configure Retroarch settings, it will ask for your user password. The problem is that this password prompt is invisible when you are using a framebuffer driver, because the RetroPie interface is drawn over the linux console. This makes it look as if the system froze, when in fact it's just asking for your password in the background. You can see this password prompt if you connect to your Pi over SSH, but otherwise, you have to connect a keyboard, blindly type your password and press enter. To solve this problem, here's how to enable no-password mode:
 
 ````
 sudo visudo
