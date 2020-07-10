@@ -32,9 +32,10 @@ Now we are going to install the Mali binary driver: https://linux-sunxi.org/Mali
 The Mali linux kernel driver is already preinstalled in Armbian, but we still need the Mali GL driver. The following steps are necessary:
 ### Install UMP
 ````
+apt-get install libtool
+
 git clone https://github.com/linux-sunxi/libump.git
 cd libump
-apt-get install libtool
 autoreconf -i
 ./configure --prefix=/usr
 make
@@ -55,12 +56,24 @@ Then install the Mali driver binaries:
 make install
 ````
 
+## Fix OpenGLES headers
+The Mali driver installs a very old version of the OpenGLES header files. They will not work with modern software, so we need to update them. They could be deleted, but to be safe, we will just rename them for now.
+````
+mv /usr/include/GLES/gl.h /usr/include/GLES/gl.h.old
+mv /usr/include/GLES/glext.h /usr/include/GLES/glext.h.old
+mv /usr/include/GLES2/gl2.h /usr/include/GLES2/gl2.h.old
+mv /usr/include/GLES2/gl2ext.h /usr/include/GLES2/gl2ext.h.old
+
+apt-get --reinstall libgles2-mesa-dev
+````
+The last command will restore the working GLES2 headers. The GLES1 headers are not needed for RetroPie, but in the unlikely event that you need them later, they could be downloaded here: https://www.khronos.org/registry/OpenGL/index_es.php#headers
+
 ## Install RetroPie
 To install RetroPie, first make sure you are logged in with your regular user account, not as root:
 ````
 su - username
 ````
-If you install RetroPie as root, it will later cause problems with read and write permissions, for example, controller configurations can't be saved and the ROM folders can't be read.
+If you install RetroPie as root, this could later cause problems with read and write permissions, for example, controller configurations can't be saved and the ROM folders can't be read.
 
 First, we need to download the official RetroPie installer:
 ````
@@ -87,7 +100,7 @@ cd RetroPie-Setup
 sudo ./retropie_setup.sh
 ````
 
-The popup message about the Ubuntu version not being supported can be ignored. In the installer, you could choose "Basic Install" to install the base system and all emulators, however, this will take several hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following instead:
+The popup message about the Ubuntu version not being supported can be ignored. In the installer, you could choose "Basic Install" to install the base system and all emulators, however, this will take 6-8 hours on the Banana Pi to complete. To quickly check if everything's working, I recommend doing the following instead:
 Choose "Manage Packages->Core" and choose to install all core packages. This should "only" take about 1-2 hours. When it's done, exit the RetroPie setup and follow the next steps.
 
 ### Solve Mali GL driver conflict
