@@ -54,6 +54,7 @@ make install
 ````
 ### Install the Mali binary driver
 ````
+cd ~
 git clone --recursive https://github.com/linux-sunxi/sunxi-mali.git
 cd sunxi-mali
 make config
