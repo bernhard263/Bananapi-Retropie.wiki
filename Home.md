@@ -195,7 +195,7 @@ To change it, run emulationstation, select "Retropie" from the menu, then select
 ## Additional configuration
 
 ### Samba ROM share
-Here is how to enable the Samba shares to upload ROMs to your Banana Pi: Run the Retropie setup again, and from the menu choose "Configuration", then "Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
+Here is how to enable the Samba shares to upload ROMs to your Banana Pi: Run the Retropie setup again, and from the menu choose "Configuration > Samba > Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
 
 ### Error about missing systems
 If, when trying to run emulationstation, you get an error about missing systems (es_systems.cfg file), despite having at least one emulator and ROM installed, you can try to delete the emulationstation "es_systems.cfg" file from your home folder:
