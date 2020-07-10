@@ -12,15 +12,16 @@ To install it, unzip the archive and write the .img file to an SD card. You can 
 Do not update the kernel after you installed the image! The old 3.4.113 kernel is the only kernel that works with the Mali graphics drivers from these instructions. Updating the kernel will break the graphics driver components.
 
 ## Setup Armbian
+Start Armbian, set up your users and passwords, then reboot to expand the file system.
 
 ### Disable Desktop
-RetroPie cannot be run from a desktop system, only from the command line. Type
+After the first reboot, the desktop becomes enabled. As RetroPie cannot be run from a desktop system, only from the command line, we need to disable it. Type
 
 ````
 armbian-config
 ````
 
-Then select "System > Desktop" and disable the Desktop.
+Then select "System > Desktop" and disable the desktop.
 
 ### Analog TV output
 If you have an old CRT TV and need analog output, this is a good time to enable it. Go to "Fexedit" from the System menu and change the values in the [disp_init] section:
