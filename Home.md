@@ -11,7 +11,9 @@ To install it, unzip the archive and write the .img file to an SD card. You can 
 
 Do not update the kernel after you installed the image! The old 3.4.113 kernel is the only kernel that works with the Mali graphics drivers from these instructions. Updating the kernel will break the graphics driver components.
 
-## Disable Desktop
+## Setup Armbian
+
+### Disable Desktop
 RetroPie cannot be run from a desktop system, only from the command line. Type
 
 ````
@@ -72,20 +74,41 @@ Then proceed to install the Mali driver binaries:
 make install
 ````
 
-## Fix OpenGLES headers
-The Mali driver installs a very old version of the OpenGLES header files. They will not work with modern software, so we need to update them. They could be deleted, but to be safe, we will just rename them for now.
-````
-mv /usr/include/GLES/gl.h /usr/include/GLES/gl.h.old
-mv /usr/include/GLES/glext.h /usr/include/GLES/glext.h.old
-mv /usr/include/GLES2/gl2.h /usr/include/GLES2/gl2.h.old
-mv /usr/include/GLES2/gl2ext.h /usr/include/GLES2/gl2ext.h.old
+## Download patches
+Next, we need to download a few additional files from this repository. We need the updated GLES header files and some patches to make the RetroPie installer work on this system.
 
-apt-get -y install libgles2-mesa-dev
+First, switch to your regular user account:
 ````
-The last command will restore the working GLES2 headers. The GLES1 headers are not needed for RetroPie, but in the unlikely event that you need them later, they could be downloaded here: https://www.khronos.org/registry/OpenGL/index_es.php#headers
+su - username
+````
+
+Then, download the files from the repository:
+````
+git clone --depth 1 https://github.com/bernhard263/Bananapi-Retropie.git
+````
+
+## Fix OpenGLES headers
+The Mali driver installs a very old version of the OpenGLES header files. They will not work with modern software, so we need to update them. The old files could be deleted, but to be safe, we will just rename them for now.
+
+````
+sudo mv /usr/include/GLES/gl.h /usr/include/GLES/gl.h.old
+sudo mv /usr/include/GLES/glext.h /usr/include/GLES/glext.h.old
+sudo mv /usr/include/GLES2/gl2.h /usr/include/GLES2/gl2.h.old
+sudo mv /usr/include/GLES2/gl2ext.h /usr/include/GLES2/gl2ext.h.old
+````
+
+Next, we need to install the libgles2-mesa-dev package. RetroPie depends on this package, but installing it will overwrite the header files, so we need to install it first before we manually update the GLES headers.
+````
+sudo apt-get install libgles2-mesa-dev
+````
+Now install the updated GLES headers that we downloaded from the repository:
+````
+sudo cp -r ~/Bananapi-Retropie/gles-headers/* /usr/include/
+````
+For reference, the header files are also available here: https://www.khronos.org/registry/OpenGL/index_es.php#headers
 
 ## Install RetroPie
-To install RetroPie, first make sure you are logged in with your regular user account, not as root:
+To install RetroPie, first double check that you are logged in with your regular user account, not as root:
 ````
 su - username
 ````
