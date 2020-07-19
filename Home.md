@@ -181,6 +181,26 @@ To change it, run emulationstation, select "Retropie" from the menu, then select
 
 ## Additional configuration
 
+
+### Updated drivers
+This guide uses the Mali driver version r3p0, but there are two updated versions of the driver available:
+
+r3p2: https://github.com/ssvb/linux-sunxi/tree/20140116-mali-r3p2-01rel2/drivers/gpu/mali_r3p2-01rel2
+
+r6p2: https://github.com/mripard/sunxi-mali/tree/master/r6p2
+
+The updated drivers should, in theory, perform better because they use both cores of the Mali GPU, while the old r3p0 driver uses just one. However, when I tested these drivers, I found that they had no performance benefit at all, in fact, they performed about 10-20% worse in graphically intensive games. I tested three N64 games, F-Zero X, Wipeout 64 and Goldeneye 007, and the results were as follows:
+
+
+F-Zero X: r3p0: 54 fps, r3p2/r6p2: 47 fps
+
+Wipeout 64: r3p0: 25 fps, r3p2/r6p2: 22 fps
+
+Goldeneye 007: r3p0: 13 fps, r3p2/r6p2: 10 fps
+
+
+My explanation would be that emulation is very CPU intensive and CPU power is the limiting factor on the Banana Pi, so the additional graphics cores have no benefit. When looking for differences between these drivers, I found that the old driver uses the deprecated UMP kernel driver while the new drivers use the Linux dma-buf API. To rule out that this made a difference, I tried to compile the old driver with UMP support disabled, but sadly, I could not find a working source code for it. It would have been interesting to see how the drivers compared if they used the same memory API. 
+
 ### Samba ROM share
 Here is how to enable the Samba shares to upload ROMs to your Banana Pi: Run the Retropie setup again, and from the menu choose "Configuration > Samba > Install Samba shares". The ROM folder is located at ``~/RetroPie/roms`` and the Samba share is ``\\bananapi\roms``.
 
